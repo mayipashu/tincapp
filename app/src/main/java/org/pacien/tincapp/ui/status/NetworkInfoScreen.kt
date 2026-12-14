@@ -28,6 +28,7 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import org.pacien.tincapp.R
 import org.pacien.tincapp.config.CidrAddress
+import org.pacien.tincapp.config.ProfileConfiguration
 import org.pacien.tincapp.config.VpnInterfaceConfiguration
 import org.pacien.tincapp.context.App
 import org.pacien.tincapp.ui.common.SectionTitle
@@ -38,6 +39,7 @@ fun NetworkInfoScreen(
     nodes: List<NodeInfo>,
     onNodeClick: (NodeInfo) -> Unit,
     subnets: List<SubnetInfo>,
+    profile: ProfileConfiguration? = null,
     modifier: Modifier = Modifier
 ) {
     val resources = LocalResources.current
@@ -47,6 +49,46 @@ fun NetworkInfoScreen(
     ) {
         item {
             SectionTitle(text = stringResource(R.string.status_activity_title_network_info))
+        }
+
+        if (profile != null) {
+            item {
+                ListBlock(
+                    title = stringResource(R.string.status_profile_node_label),
+                    content = profile.nodeName
+                )
+            }
+
+            item {
+                ListBlock(
+                    title = stringResource(R.string.status_profile_mode_label),
+                    content = profile.mode ?: stringResource(R.string.status_network_info_value_none)
+                )
+            }
+
+            item {
+                ListBlock(
+                    title = stringResource(R.string.status_profile_secret_label),
+                    content = stringResource(
+                        if (profile.hasSecret) R.string.status_network_info_value_yes
+                        else R.string.status_network_info_value_no
+                    )
+                )
+            }
+
+            item {
+                ListBlock(
+                    title = stringResource(R.string.status_profile_peers_label),
+                    content = profile.peerCount.toString()
+                )
+            }
+
+            item {
+                ListBlock(
+                    title = stringResource(R.string.status_profile_discovery_label),
+                    content = profile.discoveryCount.toString()
+                )
+            }
         }
 
         item {

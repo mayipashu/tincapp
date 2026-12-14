@@ -49,6 +49,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import org.pacien.tincapp.R
+import org.pacien.tincapp.config.ProfileConfiguration
 import org.pacien.tincapp.config.VpnInterfaceConfiguration
 import org.pacien.tincapp.ui.common.AppStatusHeader
 import org.pacien.tincapp.ui.common.AppActions
@@ -69,6 +70,7 @@ enum class StatusTab(val titleRes: Int) {
 @Composable
 fun StatusScreen(
     vpnInterfaceConfiguration: VpnInterfaceConfiguration,
+    profile: ProfileConfiguration? = null,
     uiState: StatusUiState,
     onNodeClick: (String) -> Unit,
     onDisconnectClick: () -> Unit,
@@ -140,7 +142,8 @@ fun StatusScreen(
                         vpnInterfaceConfiguration = vpnInterfaceConfiguration,
                         nodes = uiState.nodes,
                         onNodeClick = { onNodeClick(it.name) },
-                        subnets = uiState.subnets
+                        subnets = uiState.subnets,
+                        profile = profile
                     )
                 }
                 StatusTab.TOPOLOGY -> {

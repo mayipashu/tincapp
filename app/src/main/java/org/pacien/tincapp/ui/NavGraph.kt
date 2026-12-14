@@ -41,6 +41,8 @@ import org.pacien.tincapp.ui.status.StatusViewModel
 import org.pacien.tincapp.ui.status.NodeInfoDialog
 import org.pacien.tincapp.ui.status.StatusScreen
 import org.pacien.tincapp.R
+import org.pacien.tincapp.context.AppPaths
+import org.pacien.tincapp.config.ProfileConfiguration
 import org.pacien.tincapp.config.VpnInterfaceConfiguration
 import org.pacien.tincapp.ui.common.AppActions
 import org.pacien.tincapp.intent.openURL
@@ -130,9 +132,18 @@ fun NavGraph(
             val statusViewModel: StatusViewModel = viewModel()
             val uiState by statusViewModel.uiState.collectAsStateWithLifecycle()
             val vpnCfg = VpnRepository.interfaceConfig ?: VpnInterfaceConfiguration()
+            val profile = remember(uiState.vpnState) {
+                (uiState.vpnState as? VpnState.Connected)?.let { connected ->
+                    runCatching {
+                        val f = AppPaths.profileFile(connected.netName)
+                        if (f.exists()) ProfileConfiguration.parse(f.readText()) else null
+                    }.getOrNull()
+                }
+            }
 
             StatusScreen(
                 vpnInterfaceConfiguration = vpnCfg,
+                profile = profile,
                 uiState = uiState,
                 onNodeClick = { statusViewModel.onNodeClick(it) },
                 onDisconnectClick = onDisconnectClick,

@@ -161,6 +161,11 @@
 
 	<string name="status_activity_title_network_info">Network</string>
 	<string name="status_network_info_network_name_label">Network name</string>
+	<string name="status_profile_node_label">Node name</string>
+	<string name="status_profile_mode_label">Mode</string>
+	<string name="status_profile_secret_label">Shared secret</string>
+	<string name="status_profile_peers_label">Configured peers</string>
+	<string name="status_profile_discovery_label">Discovery sources</string>
 	<string name="status_network_info_ip_addresses_label">IP addresses</string>
 	<string name="status_network_info_routes_label">Routes</string>
 	<string name="status_network_info_dns_servers_label">DNS servers</string>
