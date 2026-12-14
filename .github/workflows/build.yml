@@ -1,0 +1,92 @@
+name: build
+
+on:
+  push:
+    branches: [main, master, 1.1]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      abis:
+        description: 'ABIs to build (comma separated). Each one compiles lzo + libressl + tinc from source.'
+        required: true
+        default: 'arm64-v8a'
+      variant:
+        description: 'Build variant'
+        required: true
+        default: 'debug'
+        type: choice
+        options:
+          - debug
+          - release
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.abis || 'default' }}
+  cancel-in-progress: true
+
+env:
+  # Keep the NDK/CMake versions in sync with app/build.gradle's ndkVersion.
+  NDK_VERSION: '29.0.14206865'
+  CMAKE_VERSION: '3.31.6'
+  BUILD_TOOLS: '37.0.0'
+  PLATFORM: 'android-37.0'
+  ABIS: ${{ inputs.abis || 'arm64-v8a' }}
+  VARIANT: ${{ inputs.variant || 'debug' }}
+
+jobs:
+  build:
+    name: Assemble ${{ inputs.variant || 'debug' }} (${{ inputs.abis || 'arm64-v8a' }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install SDK packages
+        run: |
+          sdkmanager --install \
+            "platforms;${PLATFORM}" \
+            "build-tools;${BUILD_TOOLS}" \
+            "ndk;${NDK_VERSION}" \
+            "cmake;${CMAKE_VERSION}"
+          # Accept the licences of anything pulled in as a dependency.
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+
+      - name: Restore Gradle and native build cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            app/.cxx
+            app/build/intermediates/cxx
+          key: ${{ runner.os }}-${{ env.VARIANT }}-${{ env.ABIS }}-${{ hashFiles('**/*.gradle', 'gradle/wrapper/gradle-wrapper.properties', 'app/CMakeLists.txt', 'app/native-sources.json', 'app/src/main/c/**') }}
+          restore-keys: |
+            ${{ runner.os }}-${{ env.VARIANT }}-${{ env.ABIS }}-
+            ${{ runner.os }}-${{ env.VARIANT }}-
+
+      - name: Assemble
+        run: |
+          task=assembleDebug
+          [ "$VARIANT" = release ] && task=assembleRelease
+          ./gradlew --no-daemon "$task" -Ptincapp.abis="$ABIS" --stacktrace
+
+      - name: Collect APKs
+        run: |
+          mkdir -p out
+          find app/build/outputs/apk -name '*.apk' -exec cp -v {} out/ \;
+          ls -lh out/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tincapp-${{ env.VARIANT }}-${{ env.ABIS }}
+          path: out/*.apk
+          if-no-files-found: error

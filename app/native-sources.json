@@ -8,7 +8,7 @@
     "sha256": "edf01aee24c65d69e6a9efcb9d44bcda682ff9d4f3bbbd95e794e1dfa90847b5"
   },
   "tinc": {
-    "url": "https://tinc-vpn.org/packages/tinc-1.1pre18.tar.gz",
-    "sha256": "2757ddc62cf64b411f569db2fa85c25ec846c0db110023f6befb33691f078986"
+    "url": "https://github.com/mayipashu/tinc/archive/refs/tags/v1.1pre18-android.tar.gz",
+    "sha256": "33c7e3057af5ba45135e8ebbb521e7d5118889ec11050d77dbcf45a852d92c1e"
   }
 }
