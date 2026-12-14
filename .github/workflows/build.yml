@@ -48,7 +48,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      # The action's default `packages` is the obsolete "tools" package, which
+      # Google removed from the SDK repository; asking for it makes sdkmanager
+      # exit 1 and the whole step fail. platform-tools is the modern equivalent.
       - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
 
       - name: Install SDK packages
         run: |
