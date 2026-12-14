@@ -28,3 +28,6 @@ keystore.properties
 *.local
 *.local.*
 /result
+
+# Local build output
+dist/

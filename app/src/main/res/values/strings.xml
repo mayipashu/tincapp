@@ -119,6 +119,14 @@
 	<string name="configure_tools_action_create_node_configuration_and_keys">Create node configuration and keys</string>
 	<string name="configure_tools_action_join_network_via_invitation_url">Join network via invitation URL</string>
 
+	<string name="configure_profile_action_open">Create from configuration text</string>
+	<string name="configure_profile_title">Configuration text</string>
+	<string name="configure_profile_net_name_hint">tinc network name</string>
+	<string name="configure_profile_body_hint">Paste a single-file config.toml. It is saved as config.toml in the network directory and materialised by the daemon.</string>
+	<string name="configure_profile_action_sample">Insert sample</string>
+	<string name="configure_profile_action_create">Create</string>
+	<string name="configure_profile_creating">Materialising configuration…</string>
+
 	<string name="configure_tools_generate_config_title">New network</string>
 	<string name="configure_tools_generate_config_net_name_hint">tinc network name</string>
 	<string name="configure_tools_generate_config_node_name_hint">Name of this node</string>

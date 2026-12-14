@@ -29,6 +29,7 @@ import org.pacien.tincapp.R
 import org.pacien.tincapp.commands.Tinc
 import org.pacien.tincapp.commands.TincApp
 import org.pacien.tincapp.context.AppPaths
+import org.pacien.tincapp.config.ProfileConfiguration
 import org.pacien.tincapp.vpnservice.TincVpnService
 import org.pacien.tincapp.extensions.Files.makePublic
 import java.util.regex.Pattern
@@ -92,6 +93,42 @@ class ConfigureViewModel : ViewModel() {
             Tinc.join(netName, url)
             TincApp.removeScripts(netName)
             TincApp.generateIfaceCfg(netName)
+            AppPaths.confDir(netName).makePublic()
+        }
+    }
+
+    /**
+     * Create (or overwrite) a network from a single-file profile.
+     *
+     * The profile is stored as config.toml, materialised by the daemon's own
+     * `tinc up --config` command, and then translated into the network.conf
+     * that the VpnService reads for addresses, routes, DNS and MTU.
+     */
+    fun createFromProfile(netName: String, profile: String) {
+        execAction(R.string.configure_profile_creating) {
+            validateNetName(netName)
+
+            // Validate before touching the filesystem so a typo cannot leave a
+            // half-written network behind.
+            val configuration = ProfileConfiguration.parse(profile)
+
+            AppPaths.confDir(netName).mkdirs()
+            AppPaths.profileFile(netName).writeText(profile)
+
+            Tinc.up(netName, AppPaths.profileFile(netName))
+            TincApp.removeScripts(netName)
+
+            // Only overwrite network.conf when the profile actually describes an
+            // interface. A profile without a [node] Address (e.g. pure L2 switch
+            // mode) leaves the existing file — or the commented template — in
+            // place, so the address can be filled in from the file browser.
+            val ifaceCfg = configuration.toIfaceConfiguration()
+            if (ifaceCfg.addresses.isNotEmpty()) {
+                ifaceCfg.write(AppPaths.netConfFile(netName))
+            } else if (!AppPaths.netConfFile(netName).exists()) {
+                TincApp.generateIfaceCfgTemplate(netName)
+            }
+
             AppPaths.confDir(netName).makePublic()
         }
     }

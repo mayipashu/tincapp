@@ -59,6 +59,7 @@ fun NetworkListScreen(
     vpnState: VpnState,
     onNetworkClick: (String) -> Unit,
     onConfigDirClick: (String) -> Unit,
+    onProfileEditorClick: () -> Unit,
     appActions: AppActions
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -70,6 +71,7 @@ fun NetworkListScreen(
         onConfigDirClick = onConfigDirClick,
         appActions = appActions,
         onGenerateConfigClick = { viewModel.showDialog(ConfigureDialogType.GENERATE) },
+        onProfileEditorClick = onProfileEditorClick,
         onJoinNetworkClick = { viewModel.showDialog(ConfigureDialogType.JOIN) },
         onLockClick = { viewModel.showDialog(ConfigureDialogType.LOCK, it) },
         onUnlockClick = { viewModel.showDialog(ConfigureDialogType.UNLOCK, it) },
@@ -113,6 +115,7 @@ fun NetworkListScreenContent(
     onConfigDirClick: (String) -> Unit,
     appActions: AppActions,
     onGenerateConfigClick: () -> Unit,
+    onProfileEditorClick: () -> Unit,
     onJoinNetworkClick: () -> Unit,
     onLockClick: (String) -> Unit,
     onUnlockClick: (String) -> Unit,
@@ -150,6 +153,13 @@ fun NetworkListScreenContent(
                             onClick = {
                                 showCreateMenu = false
                                 onJoinNetworkClick()
+                            }
+                        )
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.configure_profile_action_open)) },
+                            onClick = {
+                                showCreateMenu = false
+                                onProfileEditorClick()
                             }
                         )
                     }
@@ -328,6 +338,7 @@ fun NetworkListScreenPreview() {
             onConfigDirClick = {},
             appActions = AppActions({}, {}, {}, {}),
             onGenerateConfigClick = {},
+            onProfileEditorClick = {},
             onJoinNetworkClick = {},
             onLockClick = {},
             onUnlockClick = {},

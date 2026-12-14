@@ -85,6 +85,11 @@ data class VpnInterfaceConfiguration(val addresses: List<CidrAddress> = emptyLis
       builder.configuration.let { cfg ->
         addresses.forEach { cfg.addProperty(KEY_ADDRESSES, it.toSlashSeparated()) }
         routes.forEach { cfg.addProperty(KEY_ROUTES, it.toSlashSeparated()) }
+        // Persisted so that a profile-generated configuration survives a
+        // re-read; the invitation flow leaves these empty and writes nothing.
+        dnsServers.forEach { cfg.addProperty(KEY_DNS_SERVERS, it) }
+        searchDomains.forEach { cfg.addProperty(KEY_SEARCH_DOMAINS, it) }
+        mtu?.let { cfg.setProperty(KEY_MTU, it) }
       }
       builder.save()
     }

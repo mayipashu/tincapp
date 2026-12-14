@@ -75,6 +75,21 @@ object Tinc {
       .joinToString("\n")
   }
 
+  /**
+   * Materialise a single-file profile into tinc.conf and hosts/*, without
+   * starting the daemon (the app runs tincd itself through the VpnService).
+   *
+   * This is the fork's declarative mode: `tinc up --config FILE --no-start`.
+   * Only `--config DIR` is passed, not `--name`, so the daemon does not warn
+   * about both a network name and a configuration directory being given.
+   */
+  suspend fun up(netName: String, profile: java.io.File) {
+    if (netName.isBlank()) throw IllegalArgumentException("Network name cannot be blank.")
+    Executor.callSuspend(Command(AppPaths.tinc().absolutePath)
+      .withOption("config", AppPaths.confDir(netName).absolutePath)
+      .withArguments("up", "--config", profile.absolutePath, "--no-start"))
+  }
+
   fun log(netName: String, level: Int? = null): Process =
     Executor.run(newCommand(netName)
       .withArguments("log")

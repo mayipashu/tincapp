@@ -34,6 +34,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import kotlinx.serialization.Serializable
 import org.pacien.tincapp.ui.netlist.configure.ConfigureViewModel
+import org.pacien.tincapp.ui.netlist.configure.ProfileEditorScreen
 import org.pacien.tincapp.ui.netlist.NetworkListScreen
 import org.pacien.tincapp.ui.netlist.NetworkListViewModel
 import org.pacien.tincapp.ui.status.StatusViewModel
@@ -48,6 +49,7 @@ import org.pacien.tincapp.storageprovider.FilesDocumentsProvider
 
 @Serializable object NetworkList
 @Serializable object Status
+@Serializable object ProfileEditor
 
 @Composable
 fun NavGraph(
@@ -110,8 +112,17 @@ fun NavGraph(
                 configureViewModel = configureViewModel,
                 onNetworkClick = onNetworkClick,
                 onConfigDirClick = { onOpenDocumentTree(BrowseFilesIntents.networkConfigDirDocId(it)) },
+                onProfileEditorClick = { navController.navigate(ProfileEditor) },
                 appActions = appActions,
                 vpnState = vpnState
+            )
+        }
+
+        composable<ProfileEditor> {
+            val configureViewModel: ConfigureViewModel = viewModel()
+            ProfileEditorScreen(
+                viewModel = configureViewModel,
+                onDone = { navController.popBackStack() }
             )
         }
 

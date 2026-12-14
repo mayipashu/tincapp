@@ -41,6 +41,7 @@ object AppPaths {
 
   private const val NET_CONF_FILE = "network.conf"
   private const val NET_TINC_CONF_FILE = "tinc.conf"
+  private const val NET_PROFILE_FILE = "config.toml"
   private const val NET_HOSTS_DIR = "hosts"
   private const val NET_INVITATION_FILE = "invitation-data"
 
@@ -59,6 +60,7 @@ object AppPaths {
   fun hostsDir(netName: String) = File(confDir(netName), NET_HOSTS_DIR)
   fun netConfFile(netName: String) = File(confDir(netName), NET_CONF_FILE)
   fun tincConfFile(netName: String) = File(confDir(netName), NET_TINC_CONF_FILE)
+  fun profileFile(netName: String) = File(confDir(netName), NET_PROFILE_FILE)
   fun invitationFile(netName: String) = File(confDir(netName), NET_INVITATION_FILE)
   fun logFile(netName: String) = File(logsDir(), String.format(LOGFILE_FORMAT, netName))
   fun pidFile(netName: String) = File(runtimeDir(), String.format(PIDFILE_FORMAT, netName))
