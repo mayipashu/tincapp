@@ -65,8 +65,11 @@ ExternalProject_Add(lzo
 ExternalProject_Add(libressl
   ${libressl_SOURCE}
   CONFIGURE_COMMAND <SOURCE_DIR>/configure ${xCONFIG} --disable-shared
-  BUILD_COMMAND     make -j8 -C crypto
+  # libssl is needed as well: the tinc fork implements HTTPS peer discovery in
+  # http.c, and its configure now requires libssl (checked with AC_CHECK_LIB).
+  BUILD_COMMAND     make -j8 -C crypto && make -j8 -C ssl
   INSTALL_COMMAND   make -C crypto install DESTDIR=${CMAKE_CURRENT_BINARY_DIR} &&
+                    make -C ssl install DESTDIR=${CMAKE_CURRENT_BINARY_DIR} &&
                     make -C include install DESTDIR=${CMAKE_CURRENT_BINARY_DIR}
 )
 

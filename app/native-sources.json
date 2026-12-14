@@ -8,7 +8,7 @@
     "sha256": "edf01aee24c65d69e6a9efcb9d44bcda682ff9d4f3bbbd95e794e1dfa90847b5"
   },
   "tinc": {
-    "url": "https://github.com/mayipashu/tinc/archive/refs/tags/v1.1pre18-android.tar.gz",
-    "sha256": "33c7e3057af5ba45135e8ebbb521e7d5118889ec11050d77dbcf45a852d92c1e"
+    "url": "https://github.com/mayipashu/tinc/archive/refs/tags/v1.1pre18-android2.tar.gz",
+    "sha256": "6e97ced6bf779c7f1186a5f9e1fa33a4ee7e5a605952d9db1f83f7b724eb144c"
   }
 }
