@@ -62,7 +62,7 @@ import org.pacien.tincapp.ui.theme.ActivityVerticalMargin
  *
  * The whole network description lives in one text document: node identity,
  * shared secret, peers and discovery sources. Saving runs the daemon's own
- * `tinc up --config` to materialise tinc.conf and hosts/*, then derives the
+ * `tinc up --config` to materialise tinc.conf and the hosts directory, then derives the
  * Android interface settings from the same document.
  */
 @OptIn(ExperimentalMaterial3Api::class)

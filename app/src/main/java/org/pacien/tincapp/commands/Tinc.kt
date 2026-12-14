@@ -76,7 +76,7 @@ object Tinc {
   }
 
   /**
-   * Materialise a single-file profile into tinc.conf and hosts/*, without
+   * Materialise a single-file profile into tinc.conf and the hosts directory,
    * starting the daemon (the app runs tincd itself through the VpnService).
    *
    * This is the fork's declarative mode: `tinc up --config FILE --no-start`.

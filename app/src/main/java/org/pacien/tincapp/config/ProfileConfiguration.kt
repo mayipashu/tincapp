@@ -26,7 +26,7 @@ package org.pacien.tincapp.config
  * interface: the node address, the routes to install, DNS servers and the MTU.
  * Everything else (peers, discovery sources, shared secret, transport options)
  * is left to the daemon, which materialises the profile itself into tinc.conf
- * and hosts/*.
+ * and the hosts directory.
  *
  * Sections mirror the fork's parser:
  *
@@ -132,11 +132,12 @@ data class ProfileConfiguration(
         }
       }
 
-      if (nodeName.isNullOrBlank())
+      val resolvedName = nodeName
+      if (resolvedName.isNullOrBlank())
         throw InvalidProfileException("missing [node] Name")
 
       return ProfileConfiguration(
-        nodeName = nodeName,
+        nodeName = resolvedName,
         address = address,
         routes = routes,
         dnsServers = dnsServers,
@@ -188,7 +189,7 @@ private fun CidrAddress.networkAddress(): CidrAddress? {
       for (i in bytes.indices) {
         bytes[i] = when {
           remaining >= 8 -> bytes[i]
-          remaining <= 0 -> 0
+          remaining <= 0 -> 0.toByte()
           else -> (bytes[i].toInt() and (0xFF shl (8 - remaining))).toByte()
         }
         remaining -= 8
